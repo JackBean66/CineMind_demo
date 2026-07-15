@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 黑白极简设计 token */
+  --color-bg: #0a0a0a;
+  --color-bg-elevated: #0f0f0f;
+  --color-bg-card: #141414;
+  --color-bg-panel: #1a1a1a;
+  --color-border: #262626;
+  --color-border-strong: #333333;
+  --color-text: #fafafa;
+  --color-text-muted: #b3b3b3;
+  --color-text-dim: #737373;
+  --color-accent: #ffffff;
+
+  font-family: "Manrope", "Noto Sans SC", system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  overflow: hidden;
+}
+
+/* 滚动条：极简黑白 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #525252;
+}
+
+/* 选区：反白 */
+::selection {
+  background: #fafafa;
+  color: #0a0a0a;
+}
+
+/* 文本域/输入框重置 */
+textarea,
+input {
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+}
+
+textarea:focus,
+input:focus {
+  outline: none;
+}
+
+/* 工作台通用：薄发丝线分隔 */
+.hairline {
+  border-color: var(--color-border);
+}
+
+/* 文字闪烁光标（Brain 流式输出用） */
+.cursor-blink::after {
+  content: "▊";
+  display: inline-block;
+  margin-left: 2px;
+  animation: blink 1.2s steps(2) infinite;
+  color: var(--color-text);
+}
+
+/* display 字体类（电影标题感） */
+.font-display {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+}
+
+/* caption 大写间距 */
+.caption {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+}
+
+/* Camera 参数滑块：极简黑白 */
+.camera-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1px;
+  background: #404040;
+  outline: none;
+  cursor: pointer;
+}
+.camera-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: #fafafa;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.camera-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+}
+.camera-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 0;
+  background: #fafafa;
+  cursor: pointer;
+}
